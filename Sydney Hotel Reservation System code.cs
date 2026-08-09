@@ -152,6 +152,12 @@ namespace SydneyHotel
                 totalCost += totalCost * 0.10m;
             }
 
+            // Give a 5% discount for stays longer than 10 nights
+            if (numberOfNights > 10)
+            {
+                totalCost = totalCost * 0.95m;
+            }
+
             return totalCost;
         }
 
@@ -231,11 +237,17 @@ namespace SydneyHotel
 
             decimal averageCharge =
                 reservations.Average(r => r.TotalCost);
+            int totalNights =
+    reservations.Sum(r => r.NumberOfNights);
+
+            Console.WriteLine(new string('-', 54));
 
             Console.WriteLine(new string('-', 54));
 
             Console.WriteLine(
                 $"\nTotal reservations: {reservations.Count}");
+            Console.WriteLine(
+                $"Total nights booked: {totalNights}");
 
             Console.WriteLine(
                 $"Total hotel revenue: {totalRevenue:C}");
